@@ -11,7 +11,7 @@ same shape as photracs' web app `photracs_frontend`.
 ## How the app gets the library
 
 - `pubspec.yaml` names a **release tag** of the library
-  (`git: url: …/cyrodracs_frontend.git, ref: v0.3.0`). A clone builds on that
+  (`git: url: …/cyrodracs_frontend.git, ref: v0.4.0`). A clone builds on that
   released version.
 - `pubspec.lock` is **committed**, resolved against that tag: a fresh clone
   builds with a plain `flutter pub get` and gets the tested versions.
