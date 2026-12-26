@@ -15,4 +15,13 @@ void main() {
         findsOneWidget);
     expect(tester.widget<Title>(find.byType(Title).last).title, 'cyrodracs demo');
   });
+
+  test('the demo registers its status dot, the other kinds stay built-in', () {
+    expect(demoWidgets.elementBuilder('statusDot'), isNotNull);
+    expect(demoWidgets.elementBuilder('badge'), same(WidgetRegistry.standard.elementBuilder('badge')));
+    expect(activeText(true), 'active');
+    expect(activeText(false), 'inactive');
+    expect(activeText(null), '');
+    expect(activeText('x'), 'x');
+  });
 }
