@@ -2,6 +2,8 @@ import 'package:cyrodracs_frontend/core.dart' show plainDisplay;
 import 'package:cyrodracs_frontend/cyrodracs_frontend.dart';
 import 'package:cyrodracs_frontend/widgets.dart' show StatusDotWidget;
 
+import 'renderer_playground.dart';
+
 /// Shown in the tab and the app bar until the backend answers with the
 /// configured name (`cyrodracs.app.name`), and when it cannot be reached.
 const fallbackName = 'cyrodracs demo';
@@ -28,4 +30,11 @@ final demoWidgets = WidgetRegistry(elements: {
       ),
 });
 
-void main() => runCyrodracsApp(fallbackName: fallbackName, widgets: demoWidgets);
+/// The demo's own screens below the configured views: the renderer
+/// playground (renderables.md phase 1b-7), the first place that draws the
+/// stored renderer trees.
+final demoPages = [
+  AppPage(code: 'rendererPlayground', label: 'Renderer playground', builder: (_) => const RendererPlayground()),
+];
+
+void main() => runCyrodracsApp(fallbackName: fallbackName, widgets: demoWidgets, pages: demoPages);
